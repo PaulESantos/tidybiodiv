@@ -1,0 +1,17 @@
+citHeader("To cite tidybiodiv in publications, please use:")
+
+bibentry(
+  bibtype = "Manual",
+  title = "tidybiodiv: Tidy Biodiversity Metrics for Species-Level Analyses",
+  author = person(
+    "Paul Efren", "Santos Andrade",
+    email = "paulefrens@gmail.com"
+  ),
+  year = "2026",
+  note = "R package version 0.2.0",
+  textVersion = paste(
+    "Santos Andrade, P. E. (2026).",
+    "tidybiodiv: Tidy Biodiversity Metrics for Species-Level Analyses.",
+    "R package version 0.2.0."
+  )
+)

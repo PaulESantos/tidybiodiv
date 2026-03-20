@@ -1,0 +1,22 @@
+accumulate_species      Species accumulation curves by sample
+alpha_metrics           Compute alpha diversity metrics by site
+bats_cultivo_samples    Sample-level pedagogical bat dataset
+bats_jalcomulco         Bat abundances from Jalcomulco
+bci_tidy                Tidy BCI forest community data
+beta_pairwise           Pairwise beta diversity metrics
+beta_partition          Partition pairwise beta diversity into turnover
+                        and nestedness
+beta_whittaker          Whittaker beta diversity
+community_matrix        Build a community matrix from tidy data
+community_tibble        Convert a community matrix to tidy format
+complementarity         Complementarity between site pairs
+dune_tidy               Tidy dune community data
+estimate_incidence_richness
+                        Estimate richness from incidence data
+gamma_metrics           Compute gamma diversity metrics
+importance_value        Compute the importance value index (IVI)
+plot_accumulation       Plot an accumulation result
+plot_rank_abundance     Plot a rank-abundance profile
+plot_rarefaction        Plot a rarefaction result
+rank_abundance          Compute rank-abundance profiles
+rarefy_sites            Rarefaction curves by site

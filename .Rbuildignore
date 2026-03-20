@@ -1,0 +1,12 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^papers$
+^papers/
+^data-raw$
+^data-raw/
+^README\.Rmd$
+^README_files$
+^README_files/
+^figure$
+^figure/
+^LICENSE\.md$

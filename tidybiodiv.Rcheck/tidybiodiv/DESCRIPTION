@@ -1,0 +1,24 @@
+Package: tidybiodiv
+Title: Tidy Biodiversity Metrics for Species-Level Analyses
+Version: 0.2.0
+Authors@R: 
+     person("Paul Efren", "Santos Andrade", , "paulefrens@gmail.com", role = c("aut", "cre"))
+Description: Tools for species-level biodiversity analysis.
+    The package follows tidyverse conventions and works with long tables
+    containing site, species and abundance columns, while also providing
+    community-matrix conversion, rank-abundance profiles, importance
+    value index summaries, and pairwise turnover/nestedness partitioning.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: R (>= 4.1.0)
+Imports: dplyr, ggplot2, purrr, rlang, tibble, tidyselect, tidyr
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+LazyData: true
+NeedsCompilation: no
+Packaged: 2026-03-20 03:05:03 UTC; CodexSandboxOffline
+Author: Paul Efren Santos Andrade [aut, cre]
+Maintainer: Paul Efren Santos Andrade <paulefrens@gmail.com>
+Built: R 4.5.3; ; 2026-03-20 03:05:22 UTC; windows

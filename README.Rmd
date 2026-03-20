@@ -1,0 +1,235 @@
+---
+output:
+  github_document:
+    toc: false
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file. -->
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 4.5,
+  fig.path = "man/figures/README-"
+)
+
+if (requireNamespace("pkgload", quietly = TRUE)) {
+  pkgload::load_all(export_all = FALSE, helpers = FALSE, quiet = TRUE)
+} else {
+  library(tidybiodiv)
+}
+```
+
+# tidybiodiv
+
+`tidybiodiv` is an R package for species-level biodiversity analysis with a
+tidyverse-friendly API.
+
+## Scope
+
+The package provides tools for:
+
+- alpha diversity
+- beta diversity
+- beta partitioning into turnover and nestedness
+- gamma diversity
+- individual-based rarefaction
+- sample-based accumulation
+- incidence-based richness estimation
+- community matrix conversion
+- rank-abundance summaries
+- importance value summaries for vegetation data
+
+## Data structure
+
+Most functions work with long tables that contain at least:
+
+- `site`: site or community identifier
+- `species`: species name
+- `abundance`: abundance, count, or weight
+
+```{r load-data, message = FALSE}
+library(dplyr)
+
+dune_tidy |>
+  dplyr::slice_head(n = 10)
+
+bci_tidy |>
+  dplyr::slice_head(n = 10)
+```
+
+## Community matrix conversion
+
+`community_matrix()` converts tidy long data to a site-by-species matrix.
+
+```{r community-matrix}
+comm <- community_matrix(dune_tidy, site, species, abundance)
+comm[1:6, 1:6]
+```
+
+`community_tibble()` converts a community matrix back to tidy long format.
+
+```{r community-tibble}
+community_tibble(comm)
+```
+
+## Alpha diversity
+
+`alpha_metrics()` computes within-site richness and diversity summaries.
+
+```{r alpha-metrics}
+alpha_metrics(dune_tidy, site, species, abundance)
+```
+
+## Rarefaction
+
+`rarefy_sites()` computes individual-based rarefaction curves by site.
+
+```{r rarefy-sites}
+rare_curve <- rarefy_sites(
+  dune_tidy,
+  site,
+  species,
+  abundance,
+  sample_sizes = c(5, 10, 15)
+)
+
+rare_curve
+```
+
+`plot_rarefaction()` plots the rarefaction result.
+
+```{r plot-rarefaction}
+plot_rarefaction(rare_curve)
+```
+
+## Accumulation and richness estimation
+
+`accumulate_species()` computes sample-based accumulation curves.
+
+```{r accumulate-species}
+acc_curve <- accumulate_species(
+  dune_tidy,
+  sample,
+  species,
+  abundance,
+  permutations = 20,
+  seed = 123
+)
+
+acc_curve
+```
+
+`plot_accumulation()` plots the accumulation result.
+
+```{r plot-accumulation}
+plot_accumulation(acc_curve)
+```
+
+`estimate_incidence_richness()` computes non-parametric richness estimators from incidence data.
+
+```{r estimate-incidence-richness}
+estimate_incidence_richness(
+  dune_tidy,
+  sample,
+  species,
+  abundance
+)
+```
+
+## Pairwise beta diversity
+
+`beta_pairwise()` computes pairwise similarity and dissimilarity among sites.
+
+```{r beta-pairwise}
+beta_pairwise(
+  dune_tidy,
+  site,
+  species,
+  abundance,
+  methods = c("jaccard", "sorensen", "bray_curtis")
+)
+```
+
+`beta_partition()` partitions pairwise beta diversity into turnover and nestedness-related components.
+
+```{r beta-partition}
+beta_partition(dune_tidy, site, species, abundance)
+```
+
+`complementarity()` measures pairwise complementarity between sites.
+
+```{r complementarity}
+complementarity(dune_tidy, site, species, abundance)
+```
+
+`beta_whittaker()` computes Whittaker beta diversity from alpha and gamma richness.
+
+```{r beta-whittaker}
+beta_whittaker(dune_tidy, site, species, abundance)
+```
+
+## Gamma diversity
+
+`gamma_metrics()` summarizes pooled regional richness and diversity.
+
+```{r gamma-metrics}
+gamma_metrics(bci_tidy, site, species, abundance)
+```
+
+## Rank-abundance profiles
+
+`rank_abundance()` summarizes species dominance either across all sites or per site.
+
+```{r rank-abundance-pooled}
+rank_pool <- rank_abundance(bci_tidy, site, species, abundance)
+dplyr::slice_head(rank_pool, n = 10)
+```
+
+```{r rank-abundance-site}
+rank_abundance(
+  dune_tidy,
+  site,
+  species,
+  abundance,
+  level = "site"
+)
+```
+
+`plot_rank_abundance()` plots rank-abundance profiles.
+
+```{r plot-rank-abundance}
+plot_rank_abundance(rank_pool, value = "abundance", label_top_n = 5)
+```
+
+## Importance value index
+
+`importance_value()` computes IVI summaries for vegetation census data.
+
+```{r importance-value}
+trees <- tibble::tribble(
+  ~plot, ~species, ~basal_area, ~count,
+  "A", "sp1", 10, 5,
+  "A", "sp2", 3, 2,
+  "B", "sp1", 8, 4,
+  "B", "sp3", 2, 1,
+  "C", "sp2", 4, 3
+)
+
+importance_value(trees, plot, species, basal_area, count)
+```
+
+## Citation
+
+```{r citation, eval = FALSE}
+citation("tidybiodiv")
+```
+
+## Included datasets
+
+- `dune_tidy`: primary tidy example dataset derived from `vegan::dune`
+- `bci_tidy`: larger tidy forest dataset derived from `vegan::BCI`
+- `bats_jalcomulco`: compact legacy site-level dataset kept for backward compatibility
+- `bats_cultivo_samples`: compact legacy sample-level dataset kept for backward compatibility

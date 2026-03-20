@@ -1,0 +1,10 @@
+.Rproj.user/
+papers/
+README_files/
+figure/
+.Rproj.user
+.Rhistory
+.RData
+.httr-oauth
+.DS_Store
+.quarto
